@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Jam Analog Besar dengan Angka + Background Camping Malam</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(to top, #0d1b2a, #1b263b);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: white;
+  }
+
+  /* Background scene */
+  .scene {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 40vh;
+    background: linear-gradient(to top, #13293d, transparent);
+    z-index: 0;
+  }
+
+  /* Gunung */
+  .mountain {
+    position: absolute;
+    bottom: 0;
+    left: 10%;
+    width: 200px;
+    height: 120px;
+    background: #2e4057;
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    box-shadow: 0 10px 10px rgba(0,0,0,0.6);
+  }
+
+  .mountain:nth-child(2) {
+    left: 30%;
+    width: 150px;
+    height: 100px;
+    background: #3c5876;
+  }
+
+  .mountain:nth-child(3) {
+    left: 50%;
+    width: 250px;
+    height: 150px;
+    background: #1e2d43;
+  }
+
+  /* Pohon simple */
+  .tree {
+    position: absolute;
+    bottom: 0;
+    width: 20px;
+    height: 60px;
+    background: #3d2b1f;
+    left: 80%;
+  }
+
+  .tree::before {
+    content: '';
+    position: absolute;
+    bottom: 40px;
+    left: -20px;
+    width: 60px;
+    height: 60px;
+    background: #064420;
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  }
+
+  /* Api unggun (campfire) */
+  .fire {
+    position: absolute;
+    bottom: 10px;
+    left: 75%;
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(circle at 50% 50%, #ff6700, transparent 70%);
+    filter: drop-shadow(0 0 8px #ff6700);
+    animation: flicker 1.5s infinite alternate;
+    border-radius: 50%;
+    z-index: 1;
+  }
+
+  @keyframes flicker {
+    0% { filter: drop-shadow(0 0 6px #ff6700); transform: scale(1); }
+    100% { filter: drop-shadow(0 0 12px #ff9b1a); transform: scale(1.1); }
+  }
+
+  /* Jam Analog BESAR */
+  .clock {
+    position: relative;
+    width: 500px;
+    height: 500px;
+    border: 20px solid #fff;
+    border-radius: 50%;
+    background: radial-gradient(circle at center, #1b263b, #0d1b2a);
+    box-shadow:
+      inset 0 0 50px #001022,
+      0 0 30px #0f274d;
+    z-index: 2;
+  }
+
+  .clock-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 30px;
+    height: 30px;
+    background: #ff6700;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 20px #ff6700;
+    z-index: 10;
+  }
+
+  /* Jarum jam */
+  .hand {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    background: #ff6700;
+    transform-origin: bottom center;
+    transform: translateX(-50%) rotate(0deg);
+    transition: all 0.05s cubic-bezier(0.4, 2.3, 0.3, 1);
+    box-shadow: 0 0 20px #ff6700;
+  }
+
+  .hour {
+    width: 16px;
+    height: 130px;
+    border-radius: 8px;
+  }
+
+  .minute {
+    width: 10px;
+    height: 195px;
+    border-radius: 5px;
+    background: #ffa14b;
+  }
+
+  .second {
+    width: 6px;
+    height: 240px;
+    background: #ffb84d;
+  }
+
+  /* Penanda jam (garis kecil) */
+  .marker {
+    position: absolute;
+    width: 14px;
+    height: 45px;
+    background: #ff6700;
+    top: 20px;
+    left: 50%;
+    transform-origin: center 240px;
+    border-radius: 7px;
+  }
+
+  /* Angka jam */
+  .number {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    color: #ff9b33;
+    font-weight: bold;
+    font-size: 28px;
+    text-align: center;
+    line-height: 40px;
+    user-select: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Background scene -->
+  <div class="scene">
+    <div class="mountain"></div>
+    <div class="mountain"></div>
+    <div class="mountain"></div>
+    <div class="tree"></div>
+    <div class="fire"></div>
+  </div>
+
+  <!-- Jam Analog -->
+  <div class="clock" id="clock">
+    <div class="clock-center"></div>
+    <div class="hand hour" id="hour-hand"></div>
+    <div class="hand minute" id="minute-hand"></div>
+    <div class="hand second" id="second-hand"></div>
+
+    <!-- Penanda jam -->
+    <div class="marker" style="transform: rotate(0deg) translateY(0);"></div>
+    <div class="marker" style="transform: rotate(30deg) translateY(0);"></div>
+    <div class="marker" style="transform: rotate(60deg) translateY(0);"></div>
+    <div class="marker" style="transform: rotate(90deg) translateY(0);"></div>
+    <div class="marker" style="transform: rotate(120deg) translateY(0);"></div>
+    <div class="marker" style="transform: rotate(150deg) translateY(0);"></div>
+    <div class="marker" style="transform: rotate(180deg) translateY(0);"></div>
+    <div class="marker" style="transform: rotate(210deg) translateY(0);"></div>
+    <div class="marker" style="transform: rotate(240deg) translateY(0);"></div>
+    <div class="marker" style="transform: rotate(270deg) translateY(0);"></div>
+    <div class="marker" style="transform: rotate(300deg) translateY(0);"></div>
+    <div class="marker" style="transform: rotate(330deg) translateY(0);"></div>
+
+    <!-- Angka jam 1-12 -->
+    <div class="number" style="top: 40px; left: 50%; transform: translateX(-50%);">12</div>
+    <div class="number" style="top: 95px; left: 83%; transform: translateX(-50%) translateY(-50%);">1</div>
+    <div class="number" style="top: 170px; left: 93%; transform: translateX(-50%) translateY(-50%);">2</div>
+    <div class="number" style="top: 255px; left: 95%; transform: translateX(-50%) translateY(-50%);">3</div>
+    <div class="number" style="top: 340px; left: 90%; transform: translateX(-50%) translateY(-50%);">4</div>
+    <div class="number" style="top: 400px; left: 75%; transform: translateX(-50%) translateY(-50%);">5</div>
+    <div class="number" style="top: 435px; left: 50%; transform: translateX(-50%) translateY(-50%);">6</div>
+    <div class="number" style="top: 400px; left: 25%; transform: translateX(-50%) translateY(-50%);">7</div>
+    <div class="number" style="top: 340px; left: 10%; transform: translateX(-50%) translateY(-50%);">8</div>
+    <div class="number" style="top: 255px; left: 5%; transform: translateX(-50%) translateY(-50%);">9</div>
+    <div class="number" style="top: 170px; left: 7%; transform: translateX(-50%) translateY(-50%);">10</div>
+    <div class="number" style="top: 95px; left: 17%; transform: translateX(-50%) translateY(-50%);">11</div>
+  </div>
+
+<script>
+  const hourHand = document.getElementById('hour-hand');
+  const minuteHand = document.getElementById('minute-hand');
+  const secondHand = document.getElementById('second-hand');
+
+  function updateClock() {
+    const now = new Date();
+
+    const seconds = now.getSeconds();
+    const minutes = now.getMinutes();
+    const hours = now.getHours();
+
+    const secondsDeg = (seconds / 60) * 360;
+    const minutesDeg = ((minutes + seconds / 60) / 60) * 360;
+    const hoursDeg = ((hours % 12 + minutes / 60 + seconds / 3600) / 12) * 360;
+
+    secondHand.style.transform = `translateX(-50%) rotate(${secondsDeg}deg)`;
+    minuteHand.style.transform = `translateX(-50%) rotate(${minutesDeg}deg)`;
+    hourHand.style.transform = `translateX(-50%) rotate(${hoursDeg}deg)`;
+  }
+
+  setInterval(updateClock, 1000);
+  updateClock();
+</script>
+
+</body>
+</html>
